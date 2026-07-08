@@ -10,6 +10,10 @@ Una buena analogía es pensar en una API como el mesero de un restaurante.
 
 Tú (el cliente) revisas el menú y haces un pedido. El mesero (la API) toma tu solicitud, la lleva a la cocina (el sistema o servidor), la cocina prepara el platillo, y finalmente el mesero te lo entrega.En términos técnicos, una aplicación le hace una solicitud a otra a través de la API, la segunda procesa la información y devuelve una respuesta estructurada (generalmente en formatos como JSON).
 
+## ¿Para que sirve?
+
+Una API sirve para conectar dos sistemas de software independientes y permitirles intercambiar datos y funciones de forma segura y automática.
+
 ## Tipos de API
 ![Tipos de apis](https://nbxsoluciones.com/wp-content/uploads/2022/06/Tipos-de-API.jpg)
 * APIs Locales: Ofrecen servicios dentro de un mismo dispositivo. La aplicación y la API se ejecutan en el mismo espacio de memoria o sistema operativo. No requieren conexión a internet ni a redes.
