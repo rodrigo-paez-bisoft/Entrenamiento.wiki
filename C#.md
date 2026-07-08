@@ -295,3 +295,22 @@ class Program
 Entero: 123
 Cadena: Hola Genéricos
 ```
+
+Tipos de restricciones:
+
+where T : struct → Solo tipos valor.
+where T : class → Solo tipos referencia.
+where T : new() → Debe tener constructor público sin parámetros.
+where T : BaseClass → Debe heredar de BaseClass.
+where T : IInterfaz → Debe implementar la interfaz.
+
+```Csharp
+public class Repositorio<T> where T : class
+{
+    public void Agregar(T entidad)
+    {
+        Console.WriteLine($"Agregando {entidad}");
+    }
+}
+
+```
