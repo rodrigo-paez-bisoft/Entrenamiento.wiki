@@ -17,10 +17,10 @@ Tú (el cliente) revisas el menú y haces un pedido. El mesero (la API) toma tu 
 
 
 ## Según su Arquitectura (Estilo Web)
-REST (Representational State Transfer): La más popular y utilizada. Transfiere datos mediante peticiones HTTP (GET, POST, PUT, DELETE) y es muy flexible.
-GraphQL: Desarrollada por Facebook. Permite a los clientes pedir exactamente los datos que necesitan en una sola consulta, ahorrando ancho de banda.
-SOAP: Un protocolo antiguo muy estricto y seguro, utilizado comúnmente en entornos corporativos, financieros o bancarios.
-gRPC: Creada por Google, destaca por su altísimo rendimiento y velocidad, ideal para conectar microservicios.
+* REST (Representational State Transfer): La más popular y utilizada. Transfiere datos mediante peticiones HTTP (GET, POST, PUT, DELETE) y es muy flexible.
+* GraphQL: Desarrollada por Facebook. Permite a los clientes pedir exactamente los datos que necesitan en una sola consulta, ahorrando ancho de banda.
+* SOAP: Un protocolo antiguo muy estricto y seguro, utilizado comúnmente en entornos corporativos, financieros o bancarios.
+* gRPC: Creada por Google, destaca por su altísimo rendimiento y velocidad, ideal para conectar microservicios.
 WebSockets: Permite comunicación bidireccional y en tiempo real (vital para apps de chat o trading).
 
 | Tipo de API (Ubicación) | Nivel de Acceso | Arquitectura / Tecnología Común | Ejemplo Real |
