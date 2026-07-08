@@ -6,6 +6,6 @@ Cuando un usuario inicia sesión, el servidor genera un JWT y se lo devuelve al 
 
 # Estructura
 
-1. Header (Encabezado): Indica el tipo de token (JWT) y el algoritmo criptográfico utilizado para la firma (como HS256).
-2. Payload (Carga útil): Contiene la información (llamada claims o reclamos) del usuario, como su ID, rol o el tiempo de expiración del token.
-3. Signature (Firma): Se crea combinando el Header y el Payload codificados con una clave secreta del servidor. Garantiza que el token no haya sido alterado durante la transmisión.
+1. **Header (Encabezado):** Indica el tipo de token (JWT) y el algoritmo criptográfico utilizado para la firma (como HS256).
+2. **Payload (Carga útil):** Contiene la información (llamada claims o reclamos) del usuario, como su ID, rol o el tiempo de expiración del token.
+3. **Signature (Firma):** Se crea combinando el Header y el Payload codificados con una clave secreta del servidor. Garantiza que el token no haya sido alterado durante la transmisión.
