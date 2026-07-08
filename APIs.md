@@ -15,6 +15,8 @@ Tú (el cliente) revisas el menú y haces un pedido. El mesero (la API) toma tu 
 * APIs Locales: Ofrecen servicios dentro de un mismo dispositivo. La aplicación y la API se ejecutan en el mismo espacio de memoria o sistema operativo. No requieren conexión a internet ni a redes.
 * APIs Remotas: Interactúan a través de una red de comunicaciones. La aplicación que hace la petición corre en un dispositivo, mientras que la API que maneja el recurso corre en un servidor totalmente diferente.
 
+Tipo de API (Ubicación)Nivel de AccesoArquitectura / Tecnología ComúnEjemplo RealLocalPrivada / InternaLibrerías de SO (JAR, DLL, Cocoa)App accediendo al portapapeles o cámara del dispositivo.RemotaPrivada, de Socios o PúblicaREST, GraphQL, SOAP, gRPCApp obteniendo datos del clima desde un servidor en la nube.
+
 # JWT Json Web Token
 JWT (JSON Web Token) es un estándar abierto (RFC 7519) que permite transmitir información segura y compacta entre dos partes como un objeto JSON. Se utiliza principalmente para la autenticación y autorización en aplicaciones web y APIs, permitiendo a los servidores verificar la identidad del usuario sin necesidad de almacenar sesiones.
 
