@@ -1,8 +1,19 @@
+# API
+## Definición de API
+Una API (por sus siglas en inglés, Application Programming Interface o Interfaz de Programación de Aplicaciones) es un conjunto de reglas y protocolos que permite que diferentes aplicaciones de software se comuniquen e intercambien datos entre sí de manera automática y segura.
+
 ![Imagen api](https://arsistema.com/guias/paginasweb/img/api1.jpg)
 
+## ¿Cómo funciona una API?
 
+Una buena analogía es pensar en una API como el mesero de un restaurante. 
+
+Tú (el cliente) revisas el menú y haces un pedido. El mesero (la API) toma tu solicitud, la lleva a la cocina (el sistema o servidor), la cocina prepara el platillo, y finalmente el mesero te lo entrega.En términos técnicos, una aplicación le hace una solicitud a otra a través de la API, la segunda procesa la información y devuelve una respuesta estructurada (generalmente en formatos como JSON).
+
+## Tipos de API
 ![Tipos de apis](https://nbxsoluciones.com/wp-content/uploads/2022/06/Tipos-de-API.jpg)
-
+* APIs Locales: Ofrecen servicios dentro de un mismo dispositivo. La aplicación y la API se ejecutan en el mismo espacio de memoria o sistema operativo. No requieren conexión a internet ni a redes.
+* APIs Remotas: Interactúan a través de una red de comunicaciones. La aplicación que hace la petición corre en un dispositivo, mientras que la API que maneja el recurso corre en un servidor totalmente diferente.
 
 # JWT Json Web Token
 JWT (JSON Web Token) es un estándar abierto (RFC 7519) que permite transmitir información segura y compacta entre dos partes como un objeto JSON. Se utiliza principalmente para la autenticación y autorización en aplicaciones web y APIs, permitiendo a los servidores verificar la identidad del usuario sin necesidad de almacenar sesiones.
