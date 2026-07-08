@@ -23,5 +23,6 @@ Los principios SOLID son cinco reglas de diseño de software creadas para hacer 
 * L (Liskov Substitution Principle - Principio de Sustitución de Liskov): Los objetos de un programa deben ser reemplazables por instancias de sus subtipos sin alterar la integridad del programa. Las clases hijas deben comportarse de manera coherente con la clase padre.
 * I (Interface Segregation Principle - Principio de Segregación de Interfaces): Es mejor tener muchas interfaces específicas para cada cliente que una interfaz de propósito general. Ninguna clase debe verse obligada a depender de métodos que no utiliza.
 * D (Dependency Inversion Principle - Principio de Inversión de Dependencias): Los módulos de alto nivel no deben depender de módulos de bajo nivel. Ambos deben depender de abstracciones (interfaces), y las abstracciones no deben depender de los detalles.
+
 ![](https://old.netmentor.es/Imagen/04322e39-b280-49b3-9b1b-7fe17e78a4fc.jpg)
 
