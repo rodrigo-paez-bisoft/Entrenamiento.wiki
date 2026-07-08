@@ -1,7 +1,9 @@
+# Domain‐Driven Design (DDD)
 Domain-Driven Design (DDD) es un enfoque de desarrollo de software que prioriza la lógica de negocio. En lugar de centrarse primero en la base de datos o la infraestructura, DDD modela el código basándose en el dominio real (el entorno, las reglas y los procesos de la empresa)
 
+![](https://media.licdn.com/dms/image/v2/C4E12AQHhFEO0-mEM7Q/article-cover_image-shrink_600_2000/article-cover_image-shrink_600_2000/0/1648363285613?e=2147483647&v=beta&t=SU7-LCU94Myf5zreJ18kck5zGF-4HcKxW4A-rmtt1rI)
 
-# Los componentes principales 
+## Los componentes principales 
 
 * **Lenguaje Ubicuo:** Es el pilar de DDD. Consiste en utilizar un vocabulario común entre los expertos del negocio y los desarrolladores para evitar malentendidos. Los términos utilizados en las juntas se reflejan exactamente en el código (clases, métodos, variables).
 
