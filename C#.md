@@ -156,3 +156,142 @@ using (var context = new ApplicationDbContext())
 }
 
 ```
+
+# LOGGING
+
+En C#, logging es el proceso de registrar información sobre la ejecución de una aplicación para diagnosticar problemas, monitorear su comportamiento y analizar su rendimiento.
+
+Se basa en escribir mensajes (eventos, advertencias, errores, información de depuración, etc.) en un destino como:
+
+* Consola
+* Archivos de texto
+* Bases de datos
+* Sistemas de monitoreo (Ej. Application Insights, ELK, Seq, etc.)
+
+## ¿Para qué sirve el logging?
+Depuración → Encontrar la causa de errores.
+Monitoreo → Saber qué está haciendo la aplicación en tiempo real.
+Auditoría → Registrar acciones importantes para fines legales o de control.
+Mantenimiento → Facilitar el soporte técnico.
+
+## Niveles comunes de logging en .NET
+
+| NIVEL | Uso principal |
+|---|---------|
+| Trace| Información muy detallada (diagnóstico profundo). |
+| Debug| Información útil para desarrolladores. |
+| Information | Eventos normales de la aplicación. |
+| Warning | Situaciones inusuales, pero no críticas. |
+| Error | Fallos que requieren atención. |
+| Critical | Errores graves que pueden detener la aplicación. |
+
+```Csharp
+using System;
+using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.DependencyInjection;
+
+class Program
+{
+    static void Main()
+    {
+        // Configurar el contenedor de servicios con logging
+        using var serviceProvider = new ServiceCollection()
+            .AddLogging(config =>
+            {
+                config.AddConsole(); // Salida en consola
+                config.SetMinimumLevel(LogLevel.Debug); // Nivel mínimo
+            })
+            .BuildServiceProvider();
+
+        // Obtener el logger
+        var logger = serviceProvider.GetService<ILogger<Program>>();
+
+        // Ejemplos de logs
+        logger.LogTrace("Mensaje de traza");
+        logger.LogDebug("Mensaje de depuración");
+        logger.LogInformation("Inicio de la aplicación");
+        logger.LogWarning("Advertencia detectada");
+        logger.LogError("Ocurrió un error");
+        logger.LogCritical("Error crítico: la aplicación se detendrá");
+
+        Console.WriteLine("Ejecución finalizada.");
+    }
+}
+
+```
+
+
+# Tipos de datos primitivos de C#
+
+|Tipo en C# | .NET Tipo subyacente | Tamaño (bits) | Rango de valores | Ejemplo|
+|-- | -- | -- | -- | --|
+|bool | System.Boolean | 8* | true o false | bool activo = true;|
+|byte | System.Byte | 8 | 0 a 255 | byte edad = 25;|
+|sbyte | System.SByte | 8 | -128 a 127 | sbyte temp = -5;|
+|short | System.Int16 | 16 | -32,768 a 32,767 | short año = 2024;|
+|ushort | System.UInt16 | 16 | 0 a 65,535 | ushort puerto = 8080;|
+|int | System.Int32 | 32 | -2,147,483,648 a 2,147,483,647 | int contador = 100;|
+|uint | System.UInt32 | 32 | 0 a 4,294,967,295 | uint stock = 5000;|
+|long | System.Int64 | 64 | -9,223,372,036,854,775,808 a 9,223,372,036,854,775,807 | long poblacion = 8000000000;|
+|ulong | System.UInt64 | 64 | 0 a 18,446,744,073,709,551,615 | ulong distancia = 123456789;|
+|char | System.Char | 16 | Carácter Unicode (U+0000 a U+FFFF) | char letra = 'A';|
+|float | System.Single | 32 | ±1.5e−45 a ±3.4e38 (7 dígitos de precisión) | float precio = 19.99f;|
+|double | System.Double | 64 | ±5.0e−324 a ±1.7e308 (15-16 dígitos) | double pi = 3.14159265359;|
+|decimal | System.Decimal | 128 | ±1.0e−28 a ±7.9e28 (28-29 dígitos) | decimal saldo = 1000.50m;|
+|string** | System.String | Variable | Secuencia de caracteres Unicode | string nombre = "Juan";|
+|object** | System.Object | Variable | Base de todos los tipos | object dato = 42;|
+
+
+# Generics 
+En C# permiten crear clases, métodos, interfaces y estructuras que funcionan con cualquier tipo de dato manteniendo seguridad de tipos y evitando conversiones innecesarias.
+
+Son muy usados en colecciones como List<T>, Dictionary<TKey, TValue> y en métodos reutilizables.
+
+## Ventajas de usar genéricos
+* Seguridad de tipos: El compilador detecta errores en tiempo de compilación.
+* Reutilización de código: Un solo código funciona para múltiples tipos.
+* Mejor rendimiento: Evita boxing/unboxing y conversiones.
+* Legibilidad y mantenimiento: Código más claro y fácil de mantener.
+## Ejemplo básico: Clase genérica
+
+```Csharp
+
+using System;
+
+// Clase genérica que almacena un valor de cualquier tipo
+public class Caja<T>
+{
+    private T contenido;
+
+    public void Guardar(T valor)
+    {
+        contenido = valor;
+    }
+
+    public T Obtener()
+    {
+        return contenido;
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        // Caja para enteros
+        Caja<int> cajaEnteros = new Caja<int>();
+        cajaEnteros.Guardar(123);
+        Console.WriteLine($"Entero: {cajaEnteros.Obtener()}");
+
+        // Caja para cadenas
+        Caja<string> cajaCadenas = new Caja<string>();
+        cajaCadenas.Guardar("Hola Genéricos");
+        Console.WriteLine($"Cadena: {cajaCadenas.Obtener()}");
+    }
+}
+```
+### Salida 
+```
+Entero: 123
+Cadena: Hola Genéricos
+```
