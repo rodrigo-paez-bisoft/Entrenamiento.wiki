@@ -116,7 +116,9 @@ En C#, un Task (o Task<T>) es un objeto que representa una operación asíncrona
 
 Básicamente, un Task le dice al programa: "Estoy haciendo este trabajo en segundo plano; no sé cuánto va a tardar, pero te aviso cuando termine y te entregaré el resultado"
 
-```csharp// 1. Este método promete que en el futuro entregará un string
+```csharp
+
+// 1. Este método promete que en el futuro entregará un string
 public async Task<string> DescargarContenidoAsync()
 {
     using var cliente = new HttpClient();
