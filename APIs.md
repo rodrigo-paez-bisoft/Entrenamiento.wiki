@@ -1,5 +1,9 @@
 ![Imagen api](https://arsistema.com/guias/paginasweb/img/api1.jpg)
 
+
+![Tipos de apis](https://nbxsoluciones.com/wp-content/uploads/2022/06/Tipos-de-API.jpg)
+
+
 # JWT Json Web Token
 JWT (JSON Web Token) es un estándar abierto (RFC 7519) que permite transmitir información segura y compacta entre dos partes como un objeto JSON. Se utiliza principalmente para la autenticación y autorización en aplicaciones web y APIs, permitiendo a los servidores verificar la identidad del usuario sin necesidad de almacenar sesiones.
 
