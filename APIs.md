@@ -15,6 +15,10 @@ Tú (el cliente) revisas el menú y haces un pedido. El mesero (la API) toma tu 
 * APIs Locales: Ofrecen servicios dentro de un mismo dispositivo. La aplicación y la API se ejecutan en el mismo espacio de memoria o sistema operativo. No requieren conexión a internet ni a redes.
 * APIs Remotas: Interactúan a través de una red de comunicaciones. La aplicación que hace la petición corre en un dispositivo, mientras que la API que maneja el recurso corre en un servidor totalmente diferente.
 
+## Nivel de acceso
+* Públicas o Abiertas: Accesibles por cualquier desarrollador externo. Ejemplos comunes son la API de Google Maps o las de clima.
+* Privadas o Internas: Diseñadas para uso exclusivo dentro de una misma empresa, conectando sus propios sistemas y bases de datos.
+* De Socios (Partners): Compartidas con empresas aliadas o estratégicas para integrar servicios de forma controlada.
 
 ## Según su Arquitectura (Estilo Web)
 * REST (Representational State Transfer): La más popular y utilizada. Transfiere datos mediante peticiones HTTP (GET, POST, PUT, DELETE) y es muy flexible.
