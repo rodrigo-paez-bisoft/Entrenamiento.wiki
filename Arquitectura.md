@@ -12,3 +12,16 @@ Domain-Driven Design (DDD) es un enfoque de desarrollo de software que prioriza 
 * **Entidades y Value Objects:** En el núcleo del software, se definen los objetos que representan las reglas de la empresa. Por ejemplo, en un sistema de entregas, un "Camión" puede ser una Entidad (tiene un ID único que cambia de estado) y una "Dirección" puede ser un Value Object (se identifica por sus atributos, como calle y código postal).
 
 * Capas del Dominio: En la arquitectura, el dominio actúa como el núcleo de la aplicación; contiene toda la lógica empresarial y no depende de las capas externas como la infraestructura o la base de datos.
+
+
+# SOLID
+Los principios SOLID son cinco reglas de diseño de software creadas para hacer que los programas sean más legibles, flexibles y fáciles de mantener. Son fundamentales en la Programación Orientada a Objetos (POO) y ayudan a evitar el código espagueti y el acoplamiento excesivo.
+![](https://anahisalgado.com/wp-content/uploads/2022/07/image-12-1024x645.png)
+
+* S (Single Responsibility Principle - Principio de Responsabilidad Única): Una clase debe tener una y solo una razón para cambiar. Esto significa que cada clase debe realizar una tarea específica.
+* O (Open/Closed Principle - Principio de Abierto/Cerrado): Las entidades de software deben estar abiertas a la extensión, pero cerradas a la modificación. Debes poder añadir nuevas funcionalidades sin cambiar el código existente.
+* L (Liskov Substitution Principle - Principio de Sustitución de Liskov): Los objetos de un programa deben ser reemplazables por instancias de sus subtipos sin alterar la integridad del programa. Las clases hijas deben comportarse de manera coherente con la clase padre.
+* I (Interface Segregation Principle - Principio de Segregación de Interfaces): Es mejor tener muchas interfaces específicas para cada cliente que una interfaz de propósito general. Ninguna clase debe verse obligada a depender de métodos que no utiliza.
+* D (Dependency Inversion Principle - Principio de Inversión de Dependencias): Los módulos de alto nivel no deben depender de módulos de bajo nivel. Ambos deben depender de abstracciones (interfaces), y las abstracciones no deben depender de los detalles.
+![](https://old.netmentor.es/Imagen/04322e39-b280-49b3-9b1b-7fe17e78a4fc.jpg)
+
