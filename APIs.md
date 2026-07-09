@@ -49,3 +49,13 @@ Cuando un usuario inicia sesión, el servidor genera un JWT y se lo devuelve al 
 1. **Header (Encabezado):** Indica el tipo de token (JWT) y el algoritmo criptográfico utilizado para la firma (como HS256).
 2. **Payload (Carga útil):** Contiene la información (llamada claims o reclamos) del usuario, como su ID, rol o el tiempo de expiración del token.
 3. **Signature (Firma):** Se crea combinando el Header y el Payload codificados con una clave secreta del servidor. Garantiza que el token no haya sido alterado durante la transmisión.
+
+# OpenAPI
+
+OpenAPI es un estándar independiente del lenguaje para describir y documentar APIs RESTful en formato JSON o YAML, permitiendo que herramientas y desarrolladores comprendan las capacidades de un servicio sin acceder al código fuente.  En el ecosistema C# y .NET, esta especificación se implementa mediante bibliotecas como Swashbuckle (históricamente la más usada) y NSwag, o mediante el soporte integrado nativo introducido en .NET 9 a través del paquete Microsoft.AspNetCore.OpenApi. 
+
+La integración en ASP.NET Core facilita tres funciones clave:
+
+Generación automática: Extrae información de los controladores y modelos para crear el documento de especificación. 
+Documentación interactiva: Exponer un interfaz de usuario visual (como Swagger UI) para probar los puntos de la API directamente desde el navegador. 
+Generación de clientes: Utilizar la descripción OpenAPI para generar librerías o clientes fuertemente tipados en C# que consumen la API de forma segura. 
