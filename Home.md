@@ -10,12 +10,10 @@ Conceptos de tarea
 * interfaces/clases abstractas
 * scopes c#
 
-***
-
-instanciar
-declarar
-openApi
-autorizacion y autenticacion
-singleton scope y transient service lifetime
-inyeccion de dependencias
-genericos
+* instanciar
+* declarar
+* openApi
+* autorizacion y autenticacion
+* singleton scope y transient service lifetime
+* inyeccion de dependencias
+* genericos
