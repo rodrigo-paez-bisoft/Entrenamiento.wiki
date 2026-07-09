@@ -38,6 +38,7 @@ El objetivo principal es reducir la redundancia duplicando lógica, patrones o p
 
 
 # KISS 
+
 (acrónimo de Keep It Simple, Stupid, que se traduce como "Mantenlo simple, estúpido") es un principio de diseño que establece que la mayoría de los sistemas funcionan mejor si se mantienen simples en lugar de complejos. 
 
 * Origen: Fue acuñado en los años 60 por Kelly Johnson, ingeniero jefe de Lockheed Skunk Works, para diseñar aviones militares que pudieran ser reparados por mecánicos promedio en el campo de batalla con herramientas básicas. 
