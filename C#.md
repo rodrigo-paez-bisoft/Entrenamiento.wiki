@@ -314,3 +314,7 @@ public class Repositorio<T> where T : class
 }
 
 ```
+
+# Atributos en C#
+
+Los atributos en C# son etiquetas declarativas que se aplican mediante corchetes ([]) para adjuntar metadatos a entidades de código como clases, métodos, propiedades o ensamblados.  Estas etiquetas no alteran la lógica principal del programa, pero proporcionan información adicional que es utilizada por el compilador, el entorno de ejecución o herramientas externas (como marcos de serialización o pruebas unitarias). 
