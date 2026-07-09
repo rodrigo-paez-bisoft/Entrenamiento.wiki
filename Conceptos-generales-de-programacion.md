@@ -24,3 +24,21 @@ Importancia del scope
 * Optimiza memoria: Las variables locales se destruyen al salir del bloque, liberando recursos.
 * Facilita la depuración: Permite identificar rápidamente dónde se puede acceder a cada variable.
 * Mejora la mantenibilidad del código: Ayuda a organizar y estructurar el programa de manera clara 
+
+# Transient
+Transient genera una nueva instancia cada vez que el servicio es solicitado. Es apropiado para componentes livianos, sin estado y que no requieren persistencia entre llamadas.
+
+Ejemplo: Calcular la prima de riesgo y el total de la cotización cada vez que un cliente lo solicite. Para este ejemplo consideremos la siguiente fórmula para calcular la prima de riesgo y la cotización:
+
+```
+CostoTotalContrato = ValorArriendo * Meses
+PrimaRiesgo = CostoTotalContrato * FactorRiesgo / 100
+TotalCotizacion = CostoTotalContrato + PrimaRiesgo
+```
+
+Donde:
+
+* ValorArriendo: Refleja el costo base de la renta por mes.
+* Meses: Duración del contrato.
+* FactorRiesgo: Coeficiente variable que ajusta el precio según condiciones como historial del cliente o ubicación.
+* PrimaRiesgo: Representa el costo adicional que se cobra por asumir el riesgo.
