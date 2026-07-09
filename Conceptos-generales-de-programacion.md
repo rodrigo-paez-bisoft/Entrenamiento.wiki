@@ -1,0 +1,26 @@
+# Scope
+El scope en programación es el ámbito o región del código donde una variable, función o dato es accesible y puede ser utilizado.
+Definición y concepto.
+
+En informática, el scope (también llamado ámbito) determina dónde y durante cuánto tiempo una variable o función puede ser accedida dentro de un programa. Comprender el scope es fundamental para evitar errores, conflictos de nombres y problemas de memoria, además de facilitar la depuración y el mantenimiento del código.
+
+
+1. Scope global:
+Las variables declaradas fuera de cualquier función o bloque son globales, lo que significa que pueden ser accedidas desde cualquier parte del programa y su duración coincide con la ejecución completa del mismo 
+
+2. Scope local:
+Las variables declaradas dentro de una función, método o bloque de código son locales y solo existen dentro de ese bloque. Al finalizar el bloque, la variable se destruye y no puede ser utilizada fuera de él 
+
+3. Scope de parámetros:
+Los parámetros de una función también tienen un scope limitado a la función en la que se definen, funcionando como variables locales 
+
+4. Scope lexicográfico (estático) y dinámico:
+
+* Lexicográfico o estático: El alcance se determina en tiempo de compilación según la estructura del código.
+* Dinámico: El alcance se determina en tiempo de ejecución, dependiendo del flujo del programa 
+
+Importancia del scope
+* Evita conflictos de nombres: Diferentes variables pueden tener el mismo nombre si están en scopes distintos.
+* Optimiza memoria: Las variables locales se destruyen al salir del bloque, liberando recursos.
+* Facilita la depuración: Permite identificar rápidamente dónde se puede acceder a cada variable.
+* Mejora la mantenibilidad del código: Ayuda a organizar y estructurar el programa de manera clara 
