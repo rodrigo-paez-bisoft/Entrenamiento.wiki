@@ -54,3 +54,24 @@ Compilación y Construcción: Transformación del código fuente en ejecutables 
 Ejecución de Pruebas: Verificación automática mediante pruebas unitarias, de integración y de aceptación. 
 Despliegue: Liberación del software en entornos de desarrollo, staging o producción. 
 La implementación de pipelines agiliza la entrega de software, garantiza la consistencia del proceso y permite una detección temprana de errores, facilitando iteraciones rápidas y seguras. 
+
+# Clases abstractas vs Interfaces
+
+Las clases abstractas y las interfaces son mecanismos de abstracción en la Programación Orientada a Objetos (POO), pero difieren en su propósito y capacidad de compartir estado. 
+
+Herencia y Relación Semántica Una clase solo puede extender una sola clase abstracta (herencia simple), estableciendo una relación "es un" (identidad jerárquica).  En cambio, una clase puede implementar múltiples interfaces, definiendo una relación "puede hacer" (capacidad o comportamiento transversal), lo que permite esquivar la limitación de herencia múltiple. 
+
+Implementación y Estado Las clases abstractas pueden contener métodos concretos (con cuerpo) y atributos de instancia (variables con estado), permitiendo compartir código común y datos entre subclases relacionadas.  Las interfaces, tradicionalmente, solo declaran métodos abstractos y permiten constantes (public static final), actuando como un contrato puro sin estado; aunque desde Java 8 permiten métodos default y static, siguen careciendo de constructores y atributos de instancia no finales. 
+
+Cuándo usar cada una
+
+Usa una clase abstracta cuando necesites compartir código o estado entre clases estrechamente relacionadas (ej.  Animal -> Perro).
+Usa una interfaz cuando necesites definir un contrato para clases no relacionadas que compartan una habilidad específica (ej.  Volador, Imprimible).
+
+| Característica | Clase Abstracta | Interfaz |
+| :--- | :--- | :--- |
+| **Herencia** | Simple (una sola clase base) | Múltiple (varias interfaces) |
+| **Relación** | "Es un" (Identidad) | "Puede hacer" (Comportamiento) |
+| **Métodos** | Abstractos y concretos | Abstractos (y `default`/`static` en Java 8+) |
+| **Atributos** | Variables de instancia (estado) | Solo constantes (`static final`) |
+| **Constructores** | Sí | No |
