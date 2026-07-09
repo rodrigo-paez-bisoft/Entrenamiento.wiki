@@ -40,3 +40,11 @@ Aquí tienes la guía rápida para dominar estos 5 patrones esenciales, su prop�
 * **Cuándo usarlo:** Cuando un objeto requiere demasiados parámetros en su constructor o tiene variantes complejas.
 * **Casos de uso:** Creación de peticiones HTTP complejas o configuradores de productos (ej. armar una pizza o un auto).
 * **Ventaja:** Código de creación legible mediante encadenamiento de métodos (`.setX().setY()`).
+
+# Inyección de dependencias
+
+La inyección de dependencias es una técnica esencial en el desarrollo de software moderno que facilita la gestión de dependencias software y promueve una arquitectura limpia y escalable. En el ámbito de la programación orientada objetos, esta técnica permite desacoplar los componentes, mejorando la mantenibilidad y la reutilización del código.
+
+El principio fundamental de la inyección de dependencias radica en delegar la creación y gestión de los objetos que una clase necesita para funcionar, evitando que la propia clase se encargue de instanciarlos. Esto se traduce en una estructura modular aplicaciones que facilita la evolución y el mantenimiento del sistema.
+
+Herramientas como Maven, Gradle, npm, entre otras, son ejemplos de gestores que automatizan la gestión de dependencias software, permitiendo integrar componentes externos sin comprometer la estabilidad del proyecto. La correcta implementación de la inyección de dependencias es clave para construir aplicaciones robustas y escalables.
