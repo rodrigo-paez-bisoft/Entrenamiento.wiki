@@ -22,3 +22,17 @@ Los más comunes son GET (solicitar datos), POST (crear recursos), PUT (actualiz
 # ¿Que significa idempotente?
 
 Un método HTTP es idempotente si realizar la misma petición varias veces seguidas produce el mismo resultado en el servidor que realizarla una sola vez. En palabras simples: no importa si haces clic en "Enviar" una o cien veces, el estado del sistema no cambiará después de la primera petición exitosa.
+
+# Cors
+
+CORS (Cross-Origin Resource Sharing) es un mecanismo de seguridad basado en encabezados HTTP que permite que las aplicaciones web cargadas en un origen (dominio, protocolo o puerto) interactúen de forma segura con recursos alojados en un origen diferente. 
+
+Este sistema funciona como una extensión de la política de mismo origen implementada por los navegadores, la cual bloquea por defecto las solicitudes entre dominios para prevenir ataques como CSRF (falsificación de solicitudes entre sitios).  Para que una solicitud cruzada sea exitosa, el servidor debe responder con encabezados específicos como Access-Control-Allow-Origin, indicando explícitamente qué dominios están autorizados a acceder a sus datos. 
+
+Los detalles clave de su funcionamiento incluyen:
+
+* Solicitudes Simples: El navegador envía la petición directamente y verifica si el servidor autoriza el origen mediante el encabezado Access-Control-Allow-Origin. 
+
+* Solicitudes Preflight (Verificación Previa): Para peticiones complejas (como usar métodos PUT, DELETE o encabezados personalizados), el navegador envía primero una petición OPTIONS para negociar permisos con el servidor antes de realizar la acción real.
+
+* Configuración: Se habilita configurando el servidor (API Gateway, Nginx, Apache, etc.) para incluir los encabezados CORS adecuados, evitando el uso excesivo del comodín * para mantener la seguridad.
