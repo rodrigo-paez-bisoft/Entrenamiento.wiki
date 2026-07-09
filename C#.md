@@ -318,3 +318,18 @@ public class Repositorio<T> where T : class
 # Atributos en C#
 
 Los atributos en C# son etiquetas declarativas que se aplican mediante corchetes ([]) para adjuntar metadatos a entidades de código como clases, métodos, propiedades o ensamblados.  Estas etiquetas no alteran la lógica principal del programa, pero proporcionan información adicional que es utilizada por el compilador, el entorno de ejecución o herramientas externas (como marcos de serialización o pruebas unitarias). 
+
+## Características principales
+* Sintaxis: Se escriben entre corchetes antes del elemento al que se aplican. Por ejemplo: [Serializable] public class MiClase { }. 
+
+* Herencia: Para crear un atributo personalizado, se debe definir una clase que herede de System.Attribute. 
+
+* Parámetros: Pueden tener parámetros posicionales (obligatorios, definidos en el constructor) y parámetros con nombre (opcionales, definidos como propiedades). 
+
+* Uso: Se emplean para indicar comportamientos especiales, como [Obsolete] para marcar código en desuso, [Serializable] para permitir la conversión de objetos a flujo de datos, o [TestMethod] para identificar pruebas unitarias. 
+
+## Diferencia con Propiedades
+Es común confundir atributos con propiedades de clase, pero son conceptos distintos:
+
+* Un atributo es metadato estático aplicado a la definición de un elemento (clase, método, etc.). 
+* Una propiedad es un miembro de una clase que expone un valor o campo mediante los accesores get y set, representando el estado dinámico de una instancia. 
