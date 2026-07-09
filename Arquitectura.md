@@ -26,3 +26,21 @@ Los principios SOLID son cinco reglas de diseño de software creadas para hacer 
 
 ![](https://old.netmentor.es/Imagen/04322e39-b280-49b3-9b1b-7fe17e78a4fc.jpg)
 
+# dry (don't repeat yourself)
+
+El principio de programación DRY (Don't Repeat Yourself) es una directriz de desarrollo de software que establece que "cada pieza de conocimiento debe tener una representación única, no ambigua y autoritaria dentro de un sistema".  Fue popularizado por Andy Hunt y Dave Thomas en el libro The Pragmatic Programmer. 
+
+El objetivo principal es reducir la redundancia duplicando lógica, patrones o procesos, reemplazándolos con abstracciones reutilizables o automatización. Al adherirse a este principio, los desarrolladores logran:
+
+* Mayor mantenibilidad: Los cambios se realizan en un solo lugar, propagándose automáticamente. 
+* Reducción de errores: Se minimiza el riesgo de inconsistencias y "bugs" derivados de actualizaciones parciales. 
+* Código más limpio: Se elimina la duplicación innecesaria, facilitando la lectura y comprensión del sistema. 
+
+
+# KISS (acrónimo de Keep It Simple, Stupid, que se traduce como "Mantenlo simple, estúpido") es un principio de diseño que establece que la mayoría de los sistemas funcionan mejor si se mantienen simples en lugar de complejos. 
+
+* Origen: Fue acuñado en los años 60 por Kelly Johnson, ingeniero jefe de Lockheed Skunk Works, para diseñar aviones militares que pudieran ser reparados por mecánicos promedio en el campo de batalla con herramientas básicas. 
+
+* Aplicación: En la actualidad, es fundamental en ingeniería de software, marketing y gestión de proyectos para evitar la complejidad innecesaria, la sobre ingeniería y facilitar la comprensión, mantenimiento y depuración. 
+
+* Filosofía: No implica crear soluciones primitivas, sino buscar la forma más directa y clara de resolver un problema, priorizando la simplicidad sobre la sofisticación técnica no justificada. 
