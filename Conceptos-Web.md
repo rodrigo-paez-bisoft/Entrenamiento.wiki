@@ -1,3 +1,5 @@
+#Metodos http
+
 Los métodos HTTP son las acciones (o verbos) que un cliente (como un navegador) utiliza para indicar al servidor la operación que desea realizar sobre un recurso. 
 
 ![](https://gautambiztalkblog.wordpress.com/wp-content/uploads/2015/03/crud.jpg)
