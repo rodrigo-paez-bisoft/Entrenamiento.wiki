@@ -190,4 +190,13 @@ public async Task<List<Product>> ObtenerProductosAsync()
     }
 }
 ```
+# Objetos anónimos
 
+Los objetos anónimos en C# son estructuras de datos generadas automáticamente por el compilador que permiten encapsular un conjunto de propiedades públicas de solo lectura en un único objeto sin necesidad de definir una clase formal.  Derivan directamente de System.Object y son clases selladas e inmutables, lo que los convierte en contenedores de datos ligeros ideales para almacenamiento temporal. 
+
+Se utilizan principalmente en consultas LINQ para devolver subconjuntos de propiedades y optimizar el uso de memoria, o para transformar datos de manera breve.  Sus características clave incluyen:
+
+* Creación implícita: Se instancian usando la palabra clave var junto con el operador new y un inicializador de objetos (ej. var obj = new { Propiedad1 = valor1 };). 
+* Tipado fuerte: Aunque son anónimos, el compilador infiere sus tipos en tiempo de compilación, ofreciendo seguridad de tipos e IntelliSense. 
+* Limitaciones: No pueden contener métodos, eventos ni propiedades modificables; tampoco se pueden declarar como tipos de retorno explícitos de métodos o parámetros de función. 
+* Alcance: Su uso es más efectivo dentro del mismo ámbito o ensamblado donde se crean, ya que no tienen nombre accesible en el código fuente. 
