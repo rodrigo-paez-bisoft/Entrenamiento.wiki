@@ -46,3 +46,16 @@ Usa una interfaz cuando necesites definir un contrato para clases no relacionada
 | **Métodos** | Abstractos y concretos | Abstractos (y `default`/`static` en Java 8+) |
 | **Atributos** | Variables de instancia (estado) | Solo constantes (`static final`) |
 | **Constructores** | Sí | No |
+
+# Expresiones Lambda
+
+En programación, una expresión lambda (también llamada función lambda, función literal o función anónima) es una subrutina definida que no está enlazada a un identificador (nombre).  Fue originada por el trabajo de Alonzo Church en su cálculo lambda de 1936. 
+
+Su principal utilidad radica en:
+
+* Concisión: Permiten definir funciones breves y temporales sin la sobrecarga de una declaración completa (def en Python, por ejemplo), ideales para usar una sola vez o en contextos específicos. 
+
+* Funciones de orden superior: Son frecuentemente pasadas como argumentos a otras funciones (como map, filter o reduce) o utilizadas como callbacks y manejadores de eventos. 
+
+* Clausuras (Closures): Permiten acceder a variables de ámbitos externos, guardando el estado léxico en el momento de su creación. 
+La sintaxis varía por lenguaje (ej. lambda x: x*2 en Python, x -> x*2 en Java/Kotlin, o (x) => x*2 en C#), pero todas comparten la característica de ser valores de primera clase que pueden ser asignados, pasados y ejecutados como cualquier otro objeto. 
