@@ -77,6 +77,24 @@ Entonces, ¿dónde debería aplicar cada caso?. Bien, esto depende del uso que l
 * Si por ejemplo, nuestro objeto contiene propiedades que pueden compartirse durante el ciclo de vida de un request (por ejemplo, una conexión a base de datos que va a realizar varias consultas para obtener un resultado único) deberíamos utilizar Scoped
 
 * En cambio, si nuestro objeto necesita compartir propiedades con todas las instancias y todos los ciclos de vida de los requests de nuestra aplicación (por ejemplo, un servicio que conecta a un recurso como una impresora o cualquier servicio que utilice colas de entrada / salida) deberíamos utilizar Singleton.
+## Transient
+Transient genera una nueva instancia cada vez que el servicio es solicitado. Es apropiado para componentes livianos, sin estado y que no requieren persistencia entre llamadas.
+
+Ejemplo: Calcular la prima de riesgo y el total de la cotización cada vez que un cliente lo solicite. Para este ejemplo consideremos la siguiente fórmula para calcular la prima de riesgo y la cotización:
+
+```
+CostoTotalContrato = ValorArriendo * Meses
+PrimaRiesgo = CostoTotalContrato * FactorRiesgo / 100
+TotalCotizacion = CostoTotalContrato + PrimaRiesgo
+```
+
+Donde:
+
+* ValorArriendo: Refleja el costo base de la renta por mes.
+* Meses: Duración del contrato.
+* FactorRiesgo: Coeficiente variable que ajusta el precio según condiciones como historial del cliente o ubicación.
+* PrimaRiesgo: Representa el costo adicional que se cobra por asumir el riesgo.
+
 
 ## Service Lifetime .NET
 
