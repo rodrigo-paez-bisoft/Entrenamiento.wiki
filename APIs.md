@@ -36,21 +36,25 @@ WebSockets: Permite comunicación bidireccional y en tiempo real (vital para app
 | **Local** | Privada / Interna | Librerías de SO (JAR, DLL, Cocoa) | App accediendo al portapapeles o cámara del dispositivo. |
 | **Remota** | Privada, de Socios o Pública | REST, GraphQL, SOAP, gRPC | App obteniendo datos del clima desde un servidor en la nube. |
 
-# JWT Json Web Token
+#Seguridad
+
+## JWT Json Web Token
 JWT (JSON Web Token) es un estándar abierto (RFC 7519) que permite transmitir información segura y compacta entre dos partes como un objeto JSON. Se utiliza principalmente para la autenticación y autorización en aplicaciones web y APIs, permitiendo a los servidores verificar la identidad del usuario sin necesidad de almacenar sesiones.
 
-## ¿Cómo funciona?
+### ¿Cómo funciona?
 ![](https://media.geeksforgeeks.org/wp-content/uploads/20250908173351627043/client.webp)
 Cuando un usuario inicia sesión, el servidor genera un JWT y se lo devuelve al cliente. En lugar de mantener una sesión activa en el servidor, el cliente almacena este token (por ejemplo, en el navegador) y lo envía en cada solicitud posterior. El servidor decodifica el token y valida su firma para saber exactamente quién realiza la solicitud y qué permisos tiene.
 
-## Estructura
+### Estructura
 
 ![Estructura de JWT](https://miro.medium.com/v2/1*Hsg9_jEiRsx5dptri6Rq1A.png)
 1. **Header (Encabezado):** Indica el tipo de token (JWT) y el algoritmo criptográfico utilizado para la firma (como HS256).
 2. **Payload (Carga útil):** Contiene la información (llamada claims o reclamos) del usuario, como su ID, rol o el tiempo de expiración del token.
 3. **Signature (Firma):** Se crea combinando el Header y el Payload codificados con una clave secreta del servidor. Garantiza que el token no haya sido alterado durante la transmisión.
 
-# OpenAPI
+#Documentación
+
+## OpenAPI
 
 OpenAPI es un estándar independiente del lenguaje para describir y documentar APIs RESTful en formato JSON o YAML, permitiendo que herramientas y desarrolladores comprendan las capacidades de un servicio sin acceder al código fuente.  En el ecosistema C# y .NET, esta especificación se implementa mediante bibliotecas como Swashbuckle (históricamente la más usada) y NSwag, o mediante el soporte integrado nativo introducido en .NET 9 a través del paquete Microsoft.AspNetCore.OpenApi. 
 
@@ -59,3 +63,44 @@ La integración en ASP.NET Core facilita tres funciones clave:
 Generación automática: Extrae información de los controladores y modelos para crear el documento de especificación. 
 Documentación interactiva: Exponer un interfaz de usuario visual (como Swagger UI) para probar los puntos de la API directamente desde el navegador. 
 Generación de clientes: Utilizar la descripción OpenAPI para generar librerías o clientes fuertemente tipados en C# que consumen la API de forma segura. 
+
+# Validación
+
+## Fluent validation
+
+FluentValidation es una librería popular en .NET para construir reglas de validación fuertemente tipadas mediante una sintaxis fluida y expresiva, sirviendo como alternativa superior a las Data Annotations tradicionales. 
+
+Ventajas principales
+
+* Separación de preocupaciones: Mantiene la lógica de validación fuera de los modelos, evitando el acoplamiento. 
+
+* Sintaxis legible: Las reglas se leen casi como inglés (ej. .NotEmpty().MinimumLength(3)). 
+
+* Mayor flexibilidad: Soporta validaciones complejas, condicionales (When), asíncronas y acceso a dependencias inyectadas. 
+
+* Testing: Al estar en clases separadas, es mucho más fácil de probar unitariamente.
+
+Ejemplo básico en C#
+Para implementarlo, crea una clase que herede de AbstractValidator<T>:
+
+```csharp
+using FluentValidation;
+
+public class UserValidator : AbstractValidator<User>
+{
+    public UserValidator()
+    {
+        RuleFor(x => x.Name)
+            .NotEmpty().WithMessage("El nombre es obligatorio")
+            .MinimumLength(3).WithMessage("Mínimo 3 caracteres");
+
+        RuleFor(x => x.Email)
+            .EmailAddress().WithMessage("Email inválido");
+            
+        RuleFor(x => x.Age)
+            .InclusiveBetween(18, 99).WithMessage("Edad inválida");
+    }
+}
+
+```
+
