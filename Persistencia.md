@@ -78,3 +78,11 @@ using (var context = new ApplicationDbContext())
 }
 
 ```
+
+# Paginación
+
+En programación y desarrollo web, la paginación es la técnica de dividir grandes conjuntos de datos o contenido en secciones manejables llamadas páginas, en lugar de cargar toda la información a la vez.  Esto mejora significativamente la experiencia del usuario y el rendimiento del sistema, ya que reduce los tiempos de carga, minimiza la saturación del navegador y facilita la navegación mediante controles como números de página o botones de siguiente/anterior. 
+
+En el contexto de bases de datos y backend (como con Entity Framework Core), la paginación se implementa recuperando resultados en bloques limitados (por ejemplo, usando LIMIT y OFFSET), lo cual es crucial para evitar la sobrecarga del servidor y la base de datos. Es fundamental garantizar que la ordenación sea única (por ejemplo, por ID) para asegurar que los registros no se omitan o dupliquen al navegar entre páginas. 
+
+Además, existen variantes modernas como el desplazamiento infinito (scroll infinito), común en redes sociales, que carga contenido automáticamente al llegar al final de la página, ofreciendo una navegación más fluida en dispositivos móviles, aunque requiere una gestión cuidadosa del rendimiento y la accesibilidad.
