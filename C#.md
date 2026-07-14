@@ -200,3 +200,13 @@ Se utilizan principalmente en consultas LINQ para devolver subconjuntos de propi
 * Tipado fuerte: Aunque son anónimos, el compilador infiere sus tipos en tiempo de compilación, ofreciendo seguridad de tipos e IntelliSense. 
 * Limitaciones: No pueden contener métodos, eventos ni propiedades modificables; tampoco se pueden declarar como tipos de retorno explícitos de métodos o parámetros de función. 
 * Alcance: Su uso es más efectivo dentro del mismo ámbito o ensamblado donde se crean, ya que no tienen nombre accesible en el código fuente. 
+
+# Materialización
+
+En el contexto de C# y .NET, la materialización se refiere al proceso de ejecutar una consulta diferida (como las de LINQ) y almacenar sus resultados en una estructura de memoria en tiempo de ejecución, deteniendo la evaluación perezosa (lazy evaluation). 
+
+* Mecanismo: Ocurre cuando se invocan métodos como .ToList(), .ToArray(), .ToDictionary() o .Count(). 
+
+* Efecto: El sistema itera sobre la fuente de datos (base de datos, archivo, lista) inmediatamente, creando una colección concreta en la memoria con los objetos resultantes. 
+
+* Impacto en el rendimiento: Permite acceder a los datos repetidamente sin volver a consultar la fuente, pero consume más memoria RAM y puede ralentizar el inicio si la colección es muy grande.  
