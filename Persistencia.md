@@ -86,3 +86,17 @@ En programación y desarrollo web, la paginación es la técnica de dividir gran
 En el contexto de bases de datos y backend (como con Entity Framework Core), la paginación se implementa recuperando resultados en bloques limitados (por ejemplo, usando LIMIT y OFFSET), lo cual es crucial para evitar la sobrecarga del servidor y la base de datos. Es fundamental garantizar que la ordenación sea única (por ejemplo, por ID) para asegurar que los registros no se omitan o dupliquen al navegar entre páginas. 
 
 Además, existen variantes modernas como el desplazamiento infinito (scroll infinito), común en redes sociales, que carga contenido automáticamente al llegar al final de la página, ofreciendo una navegación más fluida en dispositivos móviles, aunque requiere una gestión cuidadosa del rendimiento y la accesibilidad.
+
+# Lazy Loading
+
+El lazy loading (o carga diferida) en Entity Framework es una técnica que retrasa la carga de entidades relacionadas hasta el momento exacto en que se accede a sus propiedades de navegación por primera vez, en lugar de cargarlas junto con la entidad principal. 
+
+* Funcionamiento: Inicialmente solo se recupera la entidad principal; al acceder a una propiedad de navegación (ej. cliente.Pedidos), Entity Framework genera automáticamente una consulta SQL adicional para obtener los datos relacionados. 
+* Configuración: En Entity Framework 6, está habilitado por defecto mediante propiedades de navegación marcadas como virtual.  En Entity Framework Core (desde la versión 2.1), es una función opcional que requiere instalar el paquete Microsoft.EntityFrameworkCore.Proxies y configurar UseLazyLoadingProxies(). 
+* Rendimiento: Aunque simplifica el código al evitar cargas innecesarias, puede causar el problema N+1 (múltiples consultas a la base de datos) si se itera sobre colecciones de entidades sin control, degradando el rendimiento en grandes conjuntos de datos. 
+
+# Eager Loading
+
+Eager Loading es una técnica en Entity Framework que permite cargar las entidades relacionadas junto con la entidad principal en una única consulta a la base de datos. 
+
+Esta estrategia se implementa mediante el método Include() en las consultas LINQ, lo que genera una sentencia SQL con JOINs para recuperar todos los datos necesarios de golpe.  Se recomienda usarla cuando se sabe que se necesitarán los datos relacionados inmediatamente, ya que reduce el número de rondas (roundtrips) al servidor y mejora el rendimiento al evitar el problema de las consultas N+1 típico del Lazy Loading. 
