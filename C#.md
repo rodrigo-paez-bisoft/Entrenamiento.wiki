@@ -1,84 +1,3 @@
-
-## LINQ
-
-LINQ (Language Integrated Query) es una tecnología de Microsoft que integra consultas directamente en lenguajes de programación .NET como C# y Visual Basic. Te permite escribir consultas sobre diferentes fuentes de datos (colecciones de objetos, bases de datos, archivos XML, etc.) utilizando una sintaxis unificada y tipada, sin importar el origen de la información
-
-```csharp
-
-var productosBaratos = from p in productos
-                       where p.Precio < 50
-                       select p;
-```
-
-# Métodos Síncronos (Synchronous)
-
-Bloquean el hilo de ejecución actual. El programa se detiene por completo en esa línea de código y no hace nada más hasta que la operación termina.
-
-* Palabras clave: No utiliza modificadores especiales; los métodos de Entity Framework terminan en nombres normales (ej. ToList(), SaveChanges()).
-* Problema: Si la base de datos tarda 5 segundos en responder, la aplicación (o la interfaz de usuario) se congela durante esos 5 segundos.
-
-```csharp
-
-// Ejemplo Síncrono con Entity Framework
-public List<Product> ObtenerProductos()
-{
-    using (var context = new ApplicationDbContext())
-    {
-        // El hilo se bloquea aquí hasta que la base de datos responda
-        return context.Products.ToList(); 
-    }
-}
-
-```
-
-# Métodos Asíncronos (Asynchronous)
-
-Liberan el hilo de ejecución mientras se procesa la tarea en segundo plano. El hilo puede atender otras peticiones o mantener la interfaz de usuario fluida mientras espera la respuesta.
-
-
-* Palabras clave: Requieren async en la firma del método, devuelven un Task o Task<T>, y usan await antes de la operación. Los métodos de EF Core terminan en Async (ej. ToListAsync(), SaveChangesAsync()).
-
-* Beneficio: Permite que las aplicaciones web (como ASP.NET Core) manejen miles de peticiones simultáneas con muchos menos recursos del servidor.
-
-```csharp
-
-// Ejemplo Asíncrono con Entity Framework Core
-public async Task<List<Product>> ObtenerProductosAsync()
-{
-    using (var context = new ApplicationDbContext())
-    {
-        // El hilo se libera aquí; regresa cuando la BD termine el trabajo
-        return await context.Products.ToListAsync(); 
-    }
-}
-```
-
-# Task
-
-En C#, un Task (o Task<T>) es un objeto que representa una operación asíncrona en curso. Es el equivalente a una "promesa" (Promise) en JavaScript o un Future en otros lenguajes.
-
-Básicamente, un Task le dice al programa: "Estoy haciendo este trabajo en segundo plano; no sé cuánto va a tardar, pero te aviso cuando termine y te entregaré el resultado"
-
-```csharp
-
-// 1. Este método promete que en el futuro entregará un string
-public async Task<string> DescargarContenidoAsync()
-{
-    using var cliente = new HttpClient();
-    
-    // cliente.GetStringAsync devuelve un Task<string>
-    Task<string> tarea = cliente.GetStringAsync("https://ejemplo.com");
-    
-    // Aquí el código puede hacer otras cosas mientras se descarga...
-
-    // 2. Con 'await' esperamos a que la tarea termine y extraemos el string puro
-    string resultado = await tarea; 
-    
-    return resultado;
-}
-```
-
-
 # Tipos de datos primitivos de C#
 
 |Tipo en C# | .NET Tipo subyacente | Tamaño (bits) | Rango de valores | Ejemplo|
@@ -191,3 +110,84 @@ Es común confundir atributos con propiedades de clase, pero son conceptos disti
 
 * Un atributo es metadato estático aplicado a la definición de un elemento (clase, método, etc.). 
 * Una propiedad es un miembro de una clase que expone un valor o campo mediante los accesores get y set, representando el estado dinámico de una instancia. 
+
+# LINQ
+
+LINQ (Language Integrated Query) es una tecnología de Microsoft que integra consultas directamente en lenguajes de programación .NET como C# y Visual Basic. Te permite escribir consultas sobre diferentes fuentes de datos (colecciones de objetos, bases de datos, archivos XML, etc.) utilizando una sintaxis unificada y tipada, sin importar el origen de la información
+
+```csharp
+
+var productosBaratos = from p in productos
+                       where p.Precio < 50
+                       select p;
+```
+# Programación asíncrona 
+
+## Task
+
+En C#, un Task (o Task<T>) es un objeto que representa una operación asíncrona en curso. Es el equivalente a una "promesa" (Promise) en JavaScript o un Future en otros lenguajes.
+
+Básicamente, un Task le dice al programa: "Estoy haciendo este trabajo en segundo plano; no sé cuánto va a tardar, pero te aviso cuando termine y te entregaré el resultado"
+
+```csharp
+
+// 1. Este método promete que en el futuro entregará un string
+public async Task<string> DescargarContenidoAsync()
+{
+    using var cliente = new HttpClient();
+    
+    // cliente.GetStringAsync devuelve un Task<string>
+    Task<string> tarea = cliente.GetStringAsync("https://ejemplo.com");
+    
+    // Aquí el código puede hacer otras cosas mientras se descarga...
+
+    // 2. Con 'await' esperamos a que la tarea termine y extraemos el string puro
+    string resultado = await tarea; 
+    
+    return resultado;
+}
+```
+
+## Métodos Síncronos (Synchronous)
+
+Bloquean el hilo de ejecución actual. El programa se detiene por completo en esa línea de código y no hace nada más hasta que la operación termina.
+
+* Palabras clave: No utiliza modificadores especiales; los métodos de Entity Framework terminan en nombres normales (ej. ToList(), SaveChanges()).
+* Problema: Si la base de datos tarda 5 segundos en responder, la aplicación (o la interfaz de usuario) se congela durante esos 5 segundos.
+
+```csharp
+
+// Ejemplo Síncrono con Entity Framework
+public List<Product> ObtenerProductos()
+{
+    using (var context = new ApplicationDbContext())
+    {
+        // El hilo se bloquea aquí hasta que la base de datos responda
+        return context.Products.ToList(); 
+    }
+}
+
+```
+
+## Métodos Asíncronos (Asynchronous)
+
+Liberan el hilo de ejecución mientras se procesa la tarea en segundo plano. El hilo puede atender otras peticiones o mantener la interfaz de usuario fluida mientras espera la respuesta.
+
+
+* Palabras clave: Requieren async en la firma del método, devuelven un Task o Task<T>, y usan await antes de la operación. Los métodos de EF Core terminan en Async (ej. ToListAsync(), SaveChangesAsync()).
+
+* Beneficio: Permite que las aplicaciones web (como ASP.NET Core) manejen miles de peticiones simultáneas con muchos menos recursos del servidor.
+
+```csharp
+
+// Ejemplo Asíncrono con Entity Framework Core
+public async Task<List<Product>> ObtenerProductosAsync()
+{
+    using (var context = new ApplicationDbContext())
+    {
+        // El hilo se libera aquí; regresa cuando la BD termine el trabajo
+        return await context.Products.ToListAsync(); 
+    }
+}
+```
+
