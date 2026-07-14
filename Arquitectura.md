@@ -47,12 +47,17 @@ El objetivo principal es reducir la redundancia duplicando lógica, patrones o p
 
 * Filosofía: No implica crear soluciones primitivas, sino buscar la forma más directa y clara de resolver un problema, priorizando la simplicidad sobre la sofisticación técnica no justificada.
 
-# Paginación
 
-En programación y desarrollo web, la paginación es la técnica de dividir grandes conjuntos de datos o contenido en secciones manejables llamadas páginas, en lugar de cargar toda la información a la vez.  Esto mejora significativamente la experiencia del usuario y el rendimiento del sistema, ya que reduce los tiempos de carga, minimiza la saturación del navegador y facilita la navegación mediante controles como números de página o botones de siguiente/anterior. 
+# Anti patrones de diseño
 
-En el contexto de bases de datos y backend (como con Entity Framework Core), la paginación se implementa recuperando resultados en bloques limitados (por ejemplo, usando LIMIT y OFFSET), lo cual es crucial para evitar la sobrecarga del servidor y la base de datos. Es fundamental garantizar que la ordenación sea única (por ejemplo, por ID) para asegurar que los registros no se omitan o dupliquen al navegar entre páginas. 
+Un antipatrón de diseño es una solución generalizada pero ineficaz o contraproducente que, aunque puede parecer atractiva inicialmente, conduce inevitablemente a una mala solución para un problema, generando efectos adversos como dificultad de mantenimiento, fragilidad o puntos únicos de fallo. 
 
-Además, existen variantes modernas como el desplazamiento infinito (scroll infinito), común en redes sociales, que carga contenido automáticamente al llegar al final de la página, ofreciendo una navegación más fluida en dispositivos móviles, aunque requiere una gestión cuidadosa del rendimiento y la accesibilidad.
+Estos patrones negativos surgen principalmente por falta de experiencia, desconocimiento de buenas prácticas o la aplicación incorrecta de patrones válidos en contextos inadecuados.  Su documentación es crucial para que los diseñadores puedan reconocerlos y evitarlos, aprendiendo de errores repetidos en lugar de depender solo de la intuición. 
 
+Ejemplos comunes incluyen:
+
+Clase Dios (Blob): Una clase que controla demasiadas responsabilidades, volviendo el código difícil de mantener y crear puntos únicos de fallo. 
+Gran bola de lodo (Big Ball of Mud): Construir un sistema sin una estructura definida, resultando en código espagueti incomprensible. 
+Fábrica de combustible (Gas Factory): Diseñar de manera innecesariamente compleja cuando una solución simple sería suficiente. 
+Martillo dorado: Utilizar siempre la misma herramienta o patrón conocido (como Singleton) en todos los problemas, sin importar si es la solución adecuada. 
  
