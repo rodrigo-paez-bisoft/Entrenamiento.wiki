@@ -1,6 +1,7 @@
-Conceptos de tarea
+# Conceptos de tarea
 
-
+## Hechos
+## Penditenes
 * atributos c# []
 * kiss keepit simple stupid
 * dry
