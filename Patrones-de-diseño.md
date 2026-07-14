@@ -77,3 +77,7 @@ Entonces, ¿dónde debería aplicar cada caso?. Bien, esto depende del uso que l
 * Si por ejemplo, nuestro objeto contiene propiedades que pueden compartirse durante el ciclo de vida de un request (por ejemplo, una conexión a base de datos que va a realizar varias consultas para obtener un resultado único) deberíamos utilizar Scoped
 
 * En cambio, si nuestro objeto necesita compartir propiedades con todas las instancias y todos los ciclos de vida de los requests de nuestra aplicación (por ejemplo, un servicio que conecta a un recurso como una impresora o cualquier servicio que utilice colas de entrada / salida) deberíamos utilizar Singleton.
+
+## Service Lifetime .NET
+
+El ciclo de vida del servicio en .NET se refiere a la duración transitoria o controlada de los servicios registrados en un contenedor de servicios. Los servicios transitorios se crean cada vez que se solicita desde el contenedor y se eliminan al final de la solicitud, mientras que los servicios de ámbito controlado se crean una vez por cada conexión de cliente. Las aplicaciones que procesan solicitudes deben gestionar los servicios de manera adecuada para evitar problemas de estado.
